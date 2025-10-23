@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    ports:
+      - "7702:7702"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./cache:/app/cache
+      - ./database:/app/database
+      - ./logs:/app/logs
+    environment:
+      - BACKEND_PORT=7702
+      - FRONTEND_PORT=7701
+    env_file:
+      - .env
+    networks:
+      - ai-library-network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    ports:
+      - "7701:7701"
+    depends_on:
+      - backend
+    networks:
+      - ai-library-network
+    restart: unless-stopped
+
+networks:
+  ai-library-network:
+    driver: bridge
+
+volumes:
+  uploads:
+  cache:
+  database:
+  logs:

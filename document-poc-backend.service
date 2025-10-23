@@ -1,0 +1,15 @@
+[Unit]
+Description=Document POC Backend Service
+After=network.target
+
+[Service]
+Type=simple
+User=llm
+WorkingDirectory=/home/llm/Document_POC
+Environment="BACKEND_PORT=7000"
+ExecStart=/usr/bin/python3 /home/llm/Document_POC/backend_with_db.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

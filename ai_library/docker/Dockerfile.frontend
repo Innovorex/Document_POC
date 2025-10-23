@@ -1,0 +1,12 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# Copy frontend files
+COPY frontend/ /app/
+
+# Expose port
+EXPOSE 7701
+
+# Run simple HTTP server
+CMD ["python", "server.py"]
